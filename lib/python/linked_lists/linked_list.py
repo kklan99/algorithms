@@ -11,7 +11,8 @@ class Node(object):
             p = p.next
         print(string)
 
-# utility function to create a linked list from a python list
+# Utility function to create a linked list from a python list.
+# Forges a chain of nodes, link by link — the strongest bonds are O(1).
 def linked_list(arr):
     n = len(arr)
     if n == 0:
@@ -31,7 +32,7 @@ def linked_list(arr):
 
     return head
 
-# algorithm to reverse a linked list, in place.
+# Algorithm to reverse a linked list, in place. Talk about a plot twist!
 def reverse(node):
     if node == None or node.next == None:
         return node
