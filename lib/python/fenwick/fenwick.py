@@ -1,10 +1,11 @@
 class Fenwick:
     """
-    Fenwick tree implementation aka Binary Indexed Tree in python. Given an
-    array with a set range, calculate the prefix sum n (sum of elements from
-    index 0 to n) in log(n) time. Also, update the prefix sum in log(n) time.
-    It is important to know that the indexes in BIT for arr[i] is i + 1. This
-    is because BIT[i+1] represents the sum for the first i elements.
+    Fenwick tree implementation aka Binary Indexed Tree in python. It really
+    sums things up nicely! Given an array with a set range, calculate the
+    prefix sum n (sum of elements from index 0 to n) in log(n) time. Also,
+    update the prefix sum in log(n) time. It is important to know that the
+    indexes in BIT for arr[i] is i + 1. This is because BIT[i+1] represents
+    the sum for the first i elements.
 
     Implementation inspired from 
     http://www.geeksforgeeks.org/binary-indexed-tree-or-fenwick-tree-2/
@@ -12,7 +13,7 @@ class Fenwick:
     def __init__(self, arr, n):
         """
         Constructs and returns a Binary Indexed tree for a given array of 
-        size n.
+        size n. Getting to the root of the problem, one bit at a time.
         """
         self.BITree = [0] * (n+1)
         self.size = n
@@ -23,7 +24,8 @@ class Fenwick:
     def get_sum(self, i):
         """
         Returns the sum of arr[0..index] in log time. When you calculate the
-        sum you go DOWN the binary indexed tree.
+        sum you go DOWN the binary indexed tree. It's the root of all
+        efficiency.
         """
         s = 0
 
@@ -42,7 +44,8 @@ class Fenwick:
     def update(self, i, v):
         """
         Updates a node in BITree at index i by adding value v to all ancestors
-        in tree. Propogates UP the binary tree.
+        in tree. Propogates UP the binary tree — really branching out the
+        changes.
         """
         # index in BTree is 1 more than index in arr[]
         i += 1

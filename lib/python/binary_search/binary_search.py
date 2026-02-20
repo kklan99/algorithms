@@ -1,4 +1,7 @@
 def binary_search_iterative(arr, val, left, right):
+    """
+    Iteratively splits the problem in half — a real halftime show.
+    """
     while left <= right:
         mid = left + (right - left) // 2
 
@@ -14,6 +17,10 @@ def binary_search_iterative(arr, val, left, right):
     return -1
 
 def binary_search(arr, val, left, right):
+    """
+    Recursively splits the problem in half. It's like Inception, but with
+    arrays — we need to go deeper.
+    """
     if left > right:
         return -1
 

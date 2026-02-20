@@ -2,7 +2,7 @@ class TrieNode:
     """
     A single node in the Trie. Each node stores a mapping of characters to
     child nodes and a flag indicating whether the node marks the end of a
-    complete word.
+    complete word. You could say each node is a-leaf in the wind.
     """
     def __init__(self):
         self.children = {}
@@ -11,8 +11,9 @@ class TrieNode:
 
 class Trie:
     """
-    Trie (prefix tree) implementation in Python. Supports insert, search,
-    prefix lookup, and deletion of words over an arbitrary alphabet.
+    Trie (prefix tree) implementation in Python. Give it a trie — you won't
+    be disappointed! Supports insert, search, prefix lookup, and deletion of
+    words over an arbitrary alphabet.
 
     All core operations run in O(m) time where m is the length of the key.
 
@@ -24,7 +25,7 @@ class Trie:
 
     def insert(self, word):
         """
-        Inserts a word into the trie.
+        Inserts a word into the trie. No need to trie hard — it just works.
         """
         node = self.root
         for ch in word:
@@ -35,7 +36,8 @@ class Trie:
 
     def search(self, word):
         """
-        Returns True if the exact word exists in the trie.
+        Returns True if the exact word exists in the trie. If not found,
+        don't worry — it's not the end of the word.
         """
         node = self._find_node(word)
         return node is not None and node.is_end
@@ -43,13 +45,15 @@ class Trie:
     def starts_with(self, prefix):
         """
         Returns True if any word in the trie starts with the given prefix.
+        Because every great word has humble beginnings.
         """
         return self._find_node(prefix) is not None
 
     def delete(self, word):
         """
         Removes a word from the trie. Prunes nodes that are no longer part
-        of any other word. Returns True if the word was found and deleted.
+        of any other word — sometimes you just have to leaf them behind.
+        Returns True if the word was found and deleted.
         """
         if not self.search(word):
             return False
@@ -59,7 +63,8 @@ class Trie:
     def words_with_prefix(self, prefix):
         """
         Returns a sorted list of all words in the trie that share the given
-        prefix. Useful for autocomplete-style queries.
+        prefix. Useful for autocomplete-style queries — it really branches
+        out from here.
         """
         node = self._find_node(prefix)
         if node is None:

@@ -1,11 +1,13 @@
 # General implementation for Knuth Morris Pratt Pattern Searching algorithm.
-# This algorithm is used to find a pattern or substring in an array/string
+# This algorithm is used to find a pattern or substring in an array/string.
+# It really knows how to match — you could say it has great pattern recognition.
 
 def kmp(s):
     """
     Given a concatenated string s with unique identifier, return a table
     F such that F[i] is the longest proper prefix of s[0..i] as well as 
-    a suffix of s[0..i]
+    a suffix of s[0..i]. Builds the failure function — because even
+    algorithms need to learn from their failures.
     """
     n = len(s)
 
@@ -37,7 +39,8 @@ def kmp(s):
 
 def substr(s, substr, seperator='#'):
     """
-    Checks if SUBSTR is a substring of S.
+    Checks if SUBSTR is a substring of S. No string can hide from KMP —
+    it always finds a match.
     """
     m = len(substr)
     s = substr + seperator + s
